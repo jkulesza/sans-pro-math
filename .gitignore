@@ -1,0 +1,14 @@
+# built by `make` and published on the Releases page
+/fonts/
+/docs/specimen.pdf
+/dist/
+
+# working files
+/.venv/
+__pycache__/
+/tests/out/
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
