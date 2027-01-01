@@ -121,6 +121,18 @@ def build(weight):
     for c in sym.defs:
         s_, w = sym.build(c)
         add(c, s_, w)
+    # 2b. pieces used by mathtools (\xmapsto, \xhookrightarrow, \xhookleftarrow): amsmath/mathtools
+    # build these arrows from \mapstochar, \lhook and \rhook, which are old cmsy characters and
+    # print wrong glyphs with unicode-math; sanspromath.sty points them at these glyphs.
+    sym.t = sym.t0
+    bar = sym.bar(sym.t0).rot(90) if False else sym.vb(2 * sym.HD * .95, 0, 0)
+    add(0xE08D, bar.sh(34 - bar.box[0], sym.A), round(sym.t0), name='mapstochar')   # next glyph starts at its right edge
+    lh = sym.AR('', 'hu', L=520)
+    lhs = lh.sh(34 - lh.box[0], sym.A)
+    add(0xE08E, lhs, round(lhs.box[2] + 133 - 40), name='lhook')                    # \joinrel = -3mu = -167, 40 overlap
+    rh = lh.fx()
+    rhs = rh.sh(-rh.box[0], sym.A)
+    add(0xE08F, rhs, round(rhs.box[2] + 34), name='rhook')
     for n, (s_, w) in big.glyphs.items():
         G[n] = (s_, w)
     cmap.update(big.cmap)

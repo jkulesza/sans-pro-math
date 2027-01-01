@@ -315,7 +315,9 @@ class Sym:
         x0 = -L / 2 if x0 is None else x0
         x1 = L / 2 if x1 is None else x1
         t = s.t
-        g = g or max(s.E * .70, t * 1.75)
+        # double shafts sit exactly where the bars of "=" sit (the "=" glyph is the
+        # filler of \xLeftarrow & co in amsmath/mathtools), other n keep the old spacing
+        g = g or (max(s.E, s.t0 + 48) if n == 2 else max(s.E * .70, t * 1.75))
         spread = (n - 1) / 2 * g
         hd = hd or s.HD
         if n > 1:
