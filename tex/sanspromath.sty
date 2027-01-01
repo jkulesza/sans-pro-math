@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{sanspromath}[2026/12/28 v1.0 Sans-serif math matching Source Sans Pro]
+\ProvidesPackage{sanspromath}[2027/01/01 v1.1 Sans-serif math matching Source Sans Pro]
 % Options
 %   weight = extralight | light | regular | semibold | bold | black   (default regular)
 %   text   = true | false   also set the text fonts to Source Sans Pro (default true)
@@ -54,8 +54,22 @@
   {\PackageError{sanspromath}{Unknown weight `\sanspromath@weight'}{Use extralight, light, regular, semibold, bold or black.}%
    \@nameuse{sanspromath@w@regular}}%
   {\@nameuse{sanspromath@w@\sanspromath@weight}}
+% unicode-math makes \mathrm, \mathbf, \mathit and \mathsf use the *text* fonts; with a
+% serif main font that puts serif letters in the middle of sans-serif math. Use the
+% math alphabets of the font instead.
 % The font has no Fraktur, so \Re and \Im are set as upright operator names.
+% \mapstochar, \lhook and \rhook are the pieces amsmath and mathtools use to build
+% \mapsto, \hookrightarrow, \xmapsto, \xhookrightarrow and \xhookleftarrow. They are old
+% cmsy characters that print wrong glyphs with unicode-math; the font has its own.
 \AtBeginDocument{%
+  \let\mathrm\symup
+  \let\mathbf\symbf
+  \let\mathit\symit
+  \let\mathsf\symsfup
   \protected\def\Re{\mathop{\symup{Re}}\nolimits}%
-  \protected\def\Im{\mathop{\symup{Im}}\nolimits}}
+  \protected\def\Im{\mathop{\symup{Im}}\nolimits}%
+  \ifLuaTeX \count@=\Umathcharfam"30 \else \count@=\symoperators \fi
+  \Umathchardef\mapstochar=3 \count@ "E08D\relax
+  \Umathchardef\lhook=3 \count@ "E08E\relax
+  \Umathchardef\rhook=3 \count@ "E08F\relax}
 \endinput
